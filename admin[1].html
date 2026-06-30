@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لوحة الإدارة – ليموناد</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+    :root {
+      --lemon:#F7E010; --bg:#0d1117; --card:#161b22;
+      --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+      --green:#2ECC40; --red:#FF4136;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text);
+           min-height:100vh; padding:20px; }
+
+    header { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
+    header h1 { font-size:1.4rem; font-weight:900; color:var(--lemon); }
+    header .back { color:var(--muted); text-decoration:none; font-size:0.85rem;
+                   border:1px solid var(--border); border-radius:8px;
+                   padding:6px 14px; transition:border-color .2s; }
+    header .back:hover { border-color:var(--lemon); color:var(--lemon); }
+
+    /* Login */
+    #login-screen {
+      max-width:360px; margin:80px auto; background:var(--card);
+      border:1px solid var(--border); border-radius:16px; padding:32px;
+    }
+    #login-screen h2 { color:var(--lemon); text-align:center; margin-bottom:20px; }
+    .field { margin-bottom:14px; }
+    .field label { display:block; color:var(--muted); font-size:.85rem; margin-bottom:6px; }
+    .field input { width:100%; background:#0d1117; border:1.5px solid var(--border);
+                   color:var(--text); font-family:'Cairo',sans-serif; font-size:1rem;
+                   padding:11px 14px; border-radius:9px; outline:none; transition:border-color .2s; }
+    .field input:focus { border-color:var(--lemon); }
+    .btn-yellow { width:100%; padding:13px; background:var(--lemon); color:#0d1117;
+                  font-family:'Cairo',sans-serif; font-weight:900; font-size:1rem;
+                  border:none; border-radius:10px; cursor:pointer; margin-top:6px; }
+
+    /* Admin layout */
+    #admin { display:none; max-width:900px; margin:0 auto; }
+
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
+    @media(max-width:600px){ .grid2{ grid-template-columns:1fr; } }
+
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; }
+    .panel h3 { color:var(--lemon); font-size:1rem; margin-bottom:16px; }
+
+    /* Stat cards */
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px; }
+    @media(max-width:500px){ .stats{ grid-template-columns:1fr 1fr; } }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:12px;
+             padding:16px; text-align:center; }
+    .stat .val { font-size:2rem; font-weight:900; color:var(--lemon); }
+    .stat .lbl { font-size:.75rem; color:var(--muted); margin-top:4px; }
+
+    /* Generate */
+    .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+    .row label { color:var(--muted); font-size:.85rem; white-space:nowrap; }
+    .row input[type=number] { width:90px; background:#0d1117; border:1.5px solid var(--border);
+                               color:var(--text); font-family:'Cairo',sans-serif; padding:9px 12px;
+                               border-radius:8px; outline:none; }
+    .row input:focus { border-color:var(--lemon); }
+    .btn-sm { padding:9px 18px; border:none; border-radius:8px; font-family:'Cairo',sans-serif;
+               font-weight:700; font-size:.9rem; cursor:pointer; }
+    .btn-gen { background:var(--lemon); color:#0d1117; }
+    .btn-export { background:#1f2937; color:var(--text); border:1px solid var(--border); }
+    .btn-clear { background:#1f1010; color:var(--red); border:1px solid #4a1515; }
+
+    #codes-out { margin-top:14px; background:#0d1117; border:1px solid var(--border);
+                  border-radius:8px; padding:12px; font-size:.8rem; color:#7ee787;
+                  font-family:monospace; max-height:180px; overflow-y:auto; white-space:pre-wrap; }
+
+    /* Table */
+    .table-wrap { overflow-x:auto; margin-top:14px; }
+    table { width:100%; border-collapse:collapse; font-size:.85rem; }
+    th { color:var(--muted); font-weight:700; padding:8px 12px; border-bottom:1px solid var(--border);
+         text-align:right; white-space:nowrap; }
+    td { padding:9px 12px; border-bottom:1px solid #1f2937; }
+    tr:last-child td { border-bottom:none; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:.75rem; font-weight:700; }
+    .badge.ok { background:#052e16; color:#4ade80; }
+    .badge.used { background:#1c1917; color:#78716c; }
+    .badge.win { background:#1e1b4b; color:#a5b4fc; }
+
+    /* search */
+    #search { width:100%; background:#0d1117; border:1.5px solid var(--border);
+               color:var(--text); font-family:'Cairo',sans-serif; padding:10px 14px;
+               border-radius:9px; outline:none; margin-bottom:12px; }
+    #search:focus { border-color:var(--lemon); }
+
+    .err { color:var(--red); font-size:.85rem; margin-top:8px; }
+    .logout { margin-right:auto; background:none; border:1px solid var(--border);
+               color:var(--muted); font-family:'Cairo',sans-serif; font-size:.8rem;
+               padding:6px 14px; border-radius:8px; cursor:pointer; }
+    .logout:hover { border-color:var(--red); color:var(--red); }
+  </style>
+</head>
+<body>
+
+<!-- Login -->
+<div id="login-screen">
+  <h2>🔐 لوحة الإدارة</h2>
+  <div class="field">
+    <label>كلمة سر المدير</label>
+    <input type="password" id="pw-input" placeholder="أدخل كلمة السر" onkeydown="if(event.key==='Enter')doLogin()"/>
+  </div>
+  <div class="err" id="pw-err"></div>
+  <button class="btn-yellow" onclick="doLogin()">دخول ←</button>
+</div>
+
+<!-- Admin -->
+<div id="admin">
+  <header>
+    <span>🍋</span>
+    <h1>لوحة إدارة ليموناد</h1>
+    <button class="logout" onclick="doLogout()">خروج</button>
+  </header>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="val" id="st-total">0</div><div class="lbl">إجمالي الأكواد</div></div>
+    <div class="stat"><div class="val" id="st-used">0</div><div class="lbl">مستخدمة</div></div>
+    <div class="stat"><div class="val" id="st-wins">0</div><div class="lbl">فائزون</div></div>
+  </div>
+
+  <div class="grid2">
+    <!-- Generate -->
+    <div class="panel">
+      <h3>➕ توليد أكواد جديدة</h3>
+      <div class="row">
+        <label>عدد الأكواد:</label>
+        <input type="number" id="gen-count" value="10" min="1" max="500"/>
+        <button class="btn-sm btn-gen" onclick="generateCodes()">توليد</button>
+        <button class="btn-sm btn-export" onclick="exportCodes()">تصدير CSV</button>
+      </div>
+      <div class="row">
+        <button class="btn-sm btn-clear" onclick="clearAllCodes()">🗑 مسح كل الأكواد</button>
+      </div>
+      <div id="codes-out">الأكواد المولّدة ستظهر هنا…</div>
+    </div>
+
+    <!-- Admin PW -->
+    <div class="panel">
+      <h3>⚙️ إعدادات</h3>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px;">تغيير كلمة سر المدير</p>
+      <div class="field">
+        <label>كلمة السر الجديدة</label>
+        <input type="password" id="new-pw" placeholder="كلمة سر جديدة"/>
+      </div>
+      <div class="field">
+        <label>تأكيد كلمة السر</label>
+        <input type="password" id="new-pw2" placeholder="أعد الكتابة"/>
+      </div>
+      <div class="err" id="pw-change-err"></div>
+      <button class="btn-sm btn-gen" style="margin-top:8px" onclick="changePw()">حفظ</button>
+      <div style="margin-top:20px;color:var(--muted);font-size:.8rem;">
+        <b style="color:var(--lemon)">رابط الموقع للزبائن:</b><br/>
+        <span id="customer-url" style="word-break:break-all;color:#7ee787"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Codes Table -->
+  <div class="panel">
+    <h3>📋 قائمة الأكواد</h3>
+    <input type="text" id="search" placeholder="🔍 بحث عن كود..." oninput="renderTable()"/>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>الكود</th><th>الحالة</th><th>الجائزة</th><th>المحاولات</th>
+        </tr></thead>
+        <tbody id="codes-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PW_KEY = 'lemon_admin_pw';
+const CODES_KEY    = 'lemon_codes';
+const DEFAULT_PW   = 'admin123';
+
+function getAdminPw() { return localStorage.getItem(ADMIN_PW_KEY) || DEFAULT_PW; }
+function getCodes() { try { return JSON.parse(localStorage.getItem(CODES_KEY)||'{}'); } catch { return {}; } }
+function saveCodes(c) { localStorage.setItem(CODES_KEY, JSON.stringify(c)); }
+
+// ── Login ──
+function doLogin() {
+  const v = document.getElementById('pw-input').value;
+  if (v === getAdminPw()) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin').style.display = 'block';
+    loadAdmin();
+  } else {
+    document.getElementById('pw-err').textContent = '❌ كلمة السر غير صحيحة';
+  }
+}
+function doLogout() {
+  document.getElementById('admin').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'block';
+  document.getElementById('pw-input').value = '';
+}
+
+// ── Load Admin ──
+function loadAdmin() {
+  document.getElementById('customer-url').textContent =
+    window.location.href.replace('admin.html','index.html');
+  updateStats();
+  renderTable();
+}
+
+function updateStats() {
+  const codes = getCodes();
+  const all = Object.values(codes);
+  document.getElementById('st-total').textContent = all.length;
+  document.getElementById('st-used').textContent  = all.filter(c=>c.used).length;
+  document.getElementById('st-wins').textContent  = all.filter(c=>c.won).length;
+}
+
+// ── Generate ──
+function generateCodes() {
+  const n = parseInt(document.getElementById('gen-count').value) || 10;
+  const codes = getCodes();
+  const newOnes = [];
+  for (let i = 0; i < n; i++) {
+    let code;
+    do { code = randCode(); } while (codes[code]);
+    codes[code] = { used: false, attempts: 3, won: null, created: Date.now() };
+    newOnes.push(code);
+  }
+  saveCodes(codes);
+  document.getElementById('codes-out').textContent = newOnes.join('\n');
+  updateStats(); renderTable();
+}
+
+function randCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const seg = () => Array.from({length:4}, ()=>chars[Math.random()*chars.length|0]).join('');
+  return seg()+'-'+seg();
+}
+
+// ── Export ──
+function exportCodes() {
+  const codes = getCodes();
+  const rows = [['الكود','مستخدم','جائزة']];
+  Object.entries(codes).forEach(([k,v])=>{
+    rows.push([k, v.used?'نعم':'لا', v.won||'-']);
+  });
+  const csv = rows.map(r=>r.join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'limonade_codes.csv';
+  a.click();
+}
+
+// ── Clear ──
+function clearAllCodes() {
+  if (!confirm('⚠️ هل تريد حذف كل الأكواد؟ لا يمكن التراجع!')) return;
+  saveCodes({});
+  updateStats(); renderTable();
+  document.getElementById('codes-out').textContent = 'تم المسح.';
+}
+
+// ── Table ──
+function renderTable() {
+  const q = document.getElementById('search').value.toUpperCase();
+  const codes = getCodes();
+  const tbody = document.getElementById('codes-tbody');
+  tbody.innerHTML = '';
+  let entries = Object.entries(codes).filter(([k])=>!q||k.includes(q));
+  // Sort: unused first
+  entries.sort((a,b)=>(a[1].used?1:0)-(b[1].used?1:0));
+  if (!entries.length) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">لا توجد أكواد</td></tr>';
+    return;
+  }
+  entries.forEach(([code,info])=>{
+    const tr = document.createElement('tr');
+    const badge = info.used
+      ? (info.won ? `<span class="badge win">فاز (${info.won} دج)</span>` : `<span class="badge used">مستخدم</span>`)
+      : `<span class="badge ok">متاح</span>`;
+    tr.innerHTML = `
+      <td style="font-family:monospace;font-size:.9rem;letter-spacing:2px">${code}</td>
+      <td>${badge}</td>
+      <td>${info.won ? info.won+' دج' : '—'}</td>
+      <td>${info.attempts ?? 3}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ── Change PW ──
+function changePw() {
+  const p1 = document.getElementById('new-pw').value;
+  const p2 = document.getElementById('new-pw2').value;
+  const err = document.getElementById('pw-change-err');
+  if (!p1) { err.textContent = 'أدخل كلمة سر'; return; }
+  if (p1 !== p2) { err.textContent = 'كلمتا السر لا تتطابقان'; return; }
+  localStorage.setItem(ADMIN_PW_KEY, p1);
+  err.textContent = '';
+  alert('✅ تم تغيير كلمة السر');
+}
+</script>
+</body>
+</html>
