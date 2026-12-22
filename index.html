@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>عجلة الحظ - ليموناد</title>
+  <title>عجلة الحظ - برتقال</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
 
     :root {
-      --lemon: #F7E010;
-      --lemon-dark: #D4C000;
+      --lemon: #FF8C00;
+      --lemon-dark: #E67600;
       --green: #2ECC40;
       --bg: #0d1117;
       --card: #161b22;
@@ -38,13 +38,13 @@
       margin: 20px 0 10px;
       text-align: center;
     }
-    .logo .icon { font-size: 52px; filter: drop-shadow(0 0 18px #F7E010aa); }
+    .logo .icon { font-size: 52px; filter: drop-shadow(0 0 18px #FF8C00aa); }
     .logo h1 {
       font-size: 2rem;
       font-weight: 900;
       color: var(--lemon);
       letter-spacing: -1px;
-      text-shadow: 0 0 20px #F7E01055;
+      text-shadow: 0 0 20px #FF8C0055;
     }
     .logo p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
 
@@ -93,9 +93,9 @@
       border-radius: 12px;
       cursor: pointer;
       transition: transform .15s, box-shadow .15s;
-      box-shadow: 0 4px 20px #F7E01044;
+      box-shadow: 0 4px 20px #FF8C0044;
     }
-    .btn-spin:hover { transform: translateY(-2px); box-shadow: 0 8px 28px #F7E01066; }
+    .btn-spin:hover { transform: translateY(-2px); box-shadow: 0 8px 28px #FF8C0066; }
     .btn-spin:active { transform: scale(.97); }
     .btn-spin:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 
@@ -136,7 +136,7 @@
 
     #wheel-canvas {
       border-radius: 50%;
-      box-shadow: 0 0 40px #F7E01030, 0 0 0 6px #1f2937, 0 0 0 8px #F7E01040;
+      box-shadow: 0 0 40px #FF8C0030, 0 0 0 6px #1f2937, 0 0 0 8px #FF8C0040;
     }
 
     .pointer {
@@ -149,7 +149,7 @@
       border-left: 14px solid transparent;
       border-right: 14px solid transparent;
       border-top: 28px solid var(--lemon);
-      filter: drop-shadow(0 2px 6px #F7E010);
+      filter: drop-shadow(0 2px 6px #FF8C00);
       z-index: 10;
     }
 
@@ -164,7 +164,7 @@
       border: none;
       border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 4px 20px #F7E01044;
+      box-shadow: 0 4px 20px #FF8C0044;
       transition: transform .15s;
     }
     .btn-go:hover { transform: translateY(-2px); }
@@ -199,7 +199,7 @@
     .modal-icon { font-size: 64px; margin-bottom: 12px; }
     .modal-title { font-size: 1.6rem; font-weight: 900; margin-bottom: 8px; }
     .modal-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.6; }
-    .prize-amount { font-size: 2.8rem; font-weight: 900; color: var(--lemon); text-shadow: 0 0 20px #F7E01066; }
+    .prize-amount { font-size: 2.8rem; font-weight: 900; color: var(--lemon); text-shadow: 0 0 20px #FF8C0066; }
 
     .modal-actions { display: flex; gap: 12px; flex-direction: column; }
     .btn-modal {
@@ -228,7 +228,7 @@
 <body>
 
   <div class="logo">
-    <div class="icon">🍋</div>
+    <div class="icon">🍊</div>
     <h1>عجلة الحظ</h1>
     <p>ادخل الكود من تحت غطاء القارورة وجرب حظك!</p>
   </div>
@@ -263,7 +263,7 @@
     </div>
   </div>
 
-  <div class="footer">© 2026 ليموناد – جميع الحقوق محفوظة</div>
+  <div class="footer">© 2026 برتقال – جميع الحقوق محفوظة</div>
 
 <script>
 // ─────────────────────────────────────────────
@@ -276,7 +276,7 @@ const PRIZES = [
   { label: "30 دج فليكسي",   value: 30,  color: "#7c3aed", textColor: "#ddd6fe", prob: 0.05,  emoji: "💜" },
   { label: "40 دج فليكسي",   value: 40,  color: "#b45309", textColor: "#fde68a", prob: 0.02,  emoji: "🧡" },
   { label: "50 دج فليكسي",   value: 50,  color: "#be123c", textColor: "#fecdd3", prob: 0.01,  emoji: "❤️" },
-  { label: "100 دج فليكسي",  value: 100, color: "#F7E010", textColor: "#0d1117", prob: 0.005, emoji: "👑" },
+  { label: "100 دج فليكسي",  value: 100, color: "#FF8C00", textColor: "#0d1117", prob: 0.005, emoji: "👑" },
   { label: "حظ موفق",        value: 0,   color: "#1f2937", textColor: "#6b7280", prob: 0.115, emoji: "🍀", noRetry: true },
 ];
 
@@ -370,13 +370,13 @@ function drawWheel(rotation) {
   ctx.arc(cx, cy, 22, 0, 2 * Math.PI);
   ctx.fillStyle = '#0d1117';
   ctx.fill();
-  ctx.strokeStyle = '#F7E010';
+  ctx.strokeStyle = '#FF8C00';
   ctx.lineWidth = 3;
   ctx.stroke();
-  ctx.fillStyle = '#F7E010';
+  ctx.fillStyle = '#FF8C00';
   ctx.font = 'bold 18px Cairo';
   ctx.textAlign = 'center';
-  ctx.fillText('🍋', cx, cy + 7);
+  ctx.fillText('🍊', cx, cy + 7);
 }
 
 // ─────────────────────────────────────────────

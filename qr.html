@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QR Code – برتقال</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap');
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Cairo',sans-serif;
+      background:#0d1117;
+      color:#e6edf3;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .card {
+      background:#161b22;
+      border:1px solid #30363d;
+      border-radius:20px;
+      padding:36px;
+      text-align:center;
+      max-width:380px;
+      width:100%;
+    }
+    .icon { font-size:48px; margin-bottom:10px; }
+    h1 { color:#FF8C00; font-size:1.4rem; margin-bottom:6px; }
+    p { color:#8b949e; font-size:0.9rem; margin-bottom:24px; }
+    #qrcode {
+      background:white;
+      padding:16px;
+      border-radius:14px;
+      display:inline-block;
+    }
+    .url-box {
+      margin-top:20px;
+      background:#0d1117;
+      border:1px solid #30363d;
+      border-radius:10px;
+      padding:10px 14px;
+      font-size:0.8rem;
+      color:#7ee787;
+      word-break:break-all;
+    }
+    .btn-print {
+      margin-top:20px;
+      width:100%;
+      padding:13px;
+      background:#FF8C00;
+      color:#0d1117;
+      font-family:'Cairo',sans-serif;
+      font-weight:900;
+      font-size:1rem;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+    }
+    @media print {
+      .btn-print, p { display:none; }
+      body { background:white; color:black; }
+      .card { border:2px dashed #999; box-shadow:none; }
+      h1 { color:black; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🍊</div>
+    <h1>عجلة الحظ</h1>
+    <p>صوّر الكود وادخل كلمة السر من تحت الغطاء</p>
+    <div id="qrcode"></div>
+    <div class="url-box" id="url-display">جاري التحميل...</div>
+    <button class="btn-print" onclick="window.print()">🖨️ طباعة</button>
+  </div>
+
+  <script>
+    // Builds the URL automatically based on where this page is hosted,
+    // pointing to index.html in the same folder.
+    const siteUrl = window.location.href.replace('qr.html', 'index.html');
+    document.getElementById('url-display').textContent = siteUrl;
+    new QRCode(document.getElementById('qrcode'), {
+      text: siteUrl,
+      width: 220,
+      height: 220,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  </script>
+</body>
+</html>
